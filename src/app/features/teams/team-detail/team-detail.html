@@ -1,0 +1,80 @@
+<div class="container">
+  <a routerLink="/teams" class="back-link">← Back to Teams</a>
+
+  @if (loading) {
+    <app-loading-spinner></app-loading-spinner>
+  }
+
+  @if (error) {
+    <div class="error-message">
+      <p>{{ error }}</p>
+      <a routerLink="/teams" class="btn btn-primary">Go Back</a>
+    </div>
+  }
+
+  @if (team && !loading) {
+    <div class="team-detail">
+      <div class="team-header">
+        <div class="team-logo-large">
+          <img 
+            [src]="team.logo || 'assets/default-team.png'" 
+            [alt]="team.name"
+            (error)="$event.target.src='assets/default-team.png'">
+        </div>
+        <div class="team-title">
+          <h1>{{ team.name }}</h1>
+          <p class="short-name">{{ team.shortName }}</p>
+          <span class="badge" [class.active]="team.isActive">
+            {{ team.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="team-details">
+        <div class="detail-section">
+          <h2>📋 General Information</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="label">Sport Type:</span>
+              <span class="value">{{ team.sportType }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Founded:</span>
+              <span class="value">{{ team.foundedDate | date:'fullDate' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">City:</span>
+              <span class="value">{{ team.city }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Country:</span>
+              <span class="value">{{ team.country }}</span>
+            </div>
+            @if (team.stadium) {
+              <div class="detail-item">
+                <span class="label">Stadium:</span>
+                <span class="value">{{ team.stadium }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h2>🕒 Timestamps</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="label">Created At:</span>
+              <span class="value">{{ team.createdAt | date:'medium' }}</span>
+            </div>
+            @if (team.updatedAt) {
+              <div class="detail-item">
+                <span class="label">Updated At:</span>
+                <span class="value">{{ team.updatedAt | date:'medium' }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

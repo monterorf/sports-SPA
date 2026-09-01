@@ -1,0 +1,149 @@
+<div class="team-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Editar Equipo' : 'Nuevo Equipo' }}</h2>
+  </div>
+
+  @if (error) {
+    <div class="error-alert">
+      <span class="error-icon">⚠️</span>
+      <span>{{ error }}</span>
+    </div>
+  }
+
+  @if (loading && isEditMode) {
+    <div class="loading-message">Cargando equipo...</div>
+  }
+
+  <form [formGroup]="teamForm" (ngSubmit)="onSubmit()" class="team-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Nombre Completo *</label>
+        <input 
+          type="text" 
+          id="name" 
+          formControlName="name"
+          [class.invalid]="isFieldInvalid('name')"
+          placeholder="Real Madrid Club de Fútbol"
+        >
+        @if (isFieldInvalid('name')) {
+          <span class="error-text">{{ getFieldError('name') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="shortName">Nombre Corto *</label>
+        <input 
+          type="text" 
+          id="shortName" 
+          formControlName="shortName"
+          [class.invalid]="isFieldInvalid('shortName')"
+          placeholder="RMA"
+          maxlength="5"
+        >
+        @if (isFieldInvalid('shortName')) {
+          <span class="error-text">{{ getFieldError('shortName') }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="city">Ciudad *</label>
+        <input 
+          type="text" 
+          id="city" 
+          formControlName="city"
+          [class.invalid]="isFieldInvalid('city')"
+          placeholder="Madrid"
+        >
+        @if (isFieldInvalid('city')) {
+          <span class="error-text">{{ getFieldError('city') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="country">País *</label>
+        <input 
+          type="text" 
+          id="country" 
+          formControlName="country"
+          [class.invalid]="isFieldInvalid('country')"
+          placeholder="España"
+        >
+        @if (isFieldInvalid('country')) {
+          <span class="error-text">{{ getFieldError('country') }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="stadium">Estadio *</label>
+        <input 
+          type="text" 
+          id="stadium" 
+          formControlName="stadium"
+          [class.invalid]="isFieldInvalid('stadium')"
+          placeholder="Santiago Bernabéu"
+        >
+        @if (isFieldInvalid('stadium')) {
+          <span class="error-text">{{ getFieldError('stadium') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="foundedDate">Fecha de Fundación *</label>
+        <input 
+          type="date" 
+          id="foundedDate" 
+          formControlName="foundedDate"
+          [class.invalid]="isFieldInvalid('foundedDate')"
+        >
+        @if (isFieldInvalid('foundedDate')) {
+          <span class="error-text">{{ getFieldError('foundedDate') }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="sportType">Deporte *</label>
+        <select 
+          id="sportType" 
+          formControlName="sportType"
+          [class.invalid]="isFieldInvalid('sportType')"
+        >
+          @for (sport of sportTypes; track sport.value) {
+            <option [value]="sport.value">{{ sport.label }}</option>
+          }
+        </select>
+        @if (isFieldInvalid('sportType')) {
+          <span class="error-text">{{ getFieldError('sportType') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="logo">Logo URL *</label>
+        <input 
+          type="url" 
+          id="logo" 
+          formControlName="logo"
+          [class.invalid]="isFieldInvalid('logo')"
+          placeholder="https://example.com/logo.png"
+        >
+        @if (isFieldInvalid('logo')) {
+          <span class="error-text">{{ getFieldError('logo') }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="loading">
+        Cancelar
+      </button>
+      <button type="submit" class="btn-submit" [disabled]="loading || teamForm.invalid">
+        {{ loading ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear Equipo') }}
+      </button>
+    </div>
+  </form>
+</div>

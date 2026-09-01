@@ -1,0 +1,74 @@
+<div class="matches-container">
+  <div class="header">
+    <h2>Partidos</h2>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner />
+  } @else if (error) {
+    <div class="error-message">
+      <span class="error-icon">⚠️</span>
+      <p>{{ error }}</p>
+      <button (click)="loadMatches()" class="btn-retry">Reintentar</button>
+    </div>
+  } @else if (matches.length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon">🏟️</span>
+      <p>No hay partidos programados</p>
+    </div>
+  } @else {
+    <div class="matches-grid">
+      @for (match of matches; track match.id) {
+        <div class="match-card">
+          <div class="match-header">
+            <span class="competition">{{ match.competition }}</span>
+            <span [class]="'status status-' + getStatusClass(match.status)">
+              {{ match.status | titlecase }}
+            </span>
+          </div>
+
+          <div class="match-teams">
+            <div class="team home">
+              <div class="team-name">{{ match.homeTeamName }}</div>
+              @if (match.homeTeamScore !== null) {
+                <div class="team-score">{{ match.homeTeamScore }}</div>
+              }
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="team away">
+              @if (match.awayTeamScore !== null) {
+                <div class="team-score">{{ match.awayTeamScore }}</div>
+              }
+              <div class="team-name">{{ match.awayTeamName }}</div>
+            </div>
+          </div>
+
+          @if (match.winner) {
+            <div class="winner-badge">
+              🏆 Ganador: {{ match.winner }}
+            </div>
+          }
+
+          <div class="match-info">
+            <div class="info-item">
+              <span class="icon">📅</span>
+              <span>{{ formatDate(match.scheduledDate) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="icon">🏟️</span>
+              <span>{{ match.venue }}</span>
+            </div>
+            @if (match.season) {
+              <div class="info-item">
+                <span class="icon">📊</span>
+                <span>Temporada {{ match.season }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

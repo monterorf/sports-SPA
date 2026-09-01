@@ -1,0 +1,70 @@
+<div class="players-container">
+  <div class="header">
+    <h2>Jugadores</h2>
+    <a routerLink="/players/new" class="btn-new">
+      <span class="icon">➕</span>
+      Nuevo Jugador
+    </a>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner />
+  } @else if (error) {
+    <div class="error-message">
+      <span class="error-icon">⚠️</span>
+      <p>{{ error }}</p>
+      <button (click)="loadPlayers()" class="btn-retry">Reintentar</button>
+    </div>
+  } @else if (players.length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon">👤</span>
+      <p>No hay jugadores registrados</p>
+      <a routerLink="/players/new" class="btn-create">Crear primer jugador</a>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="players-table">
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Posición</th>
+            <th>Dorsal</th>
+            <th>Equipo</th>
+            <th>Nacionalidad</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (player of players; track player.id) {
+            <tr>
+              <td>
+                <img 
+                  [src]="player.photo || 'assets/default-player.png'" 
+                  [alt]="player.fullName"
+                  class="player-photo"
+                >
+              </td>
+              <td class="player-name">{{ player.fullName }}</td>
+              <td>{{ calculateAge(player.dateOfBirth) }} años</td>
+              <td>
+                <span class="badge badge-position">
+                  {{ player.position }}
+                </span>
+              </td>
+              <td class="jersey-number">#{{ player.jerseyNumber }}</td>
+              <td>{{ player.teamName || 'Sin equipo' }}</td>
+              <td>{{ player.nationality }}</td>
+              <td>
+                <span [class]="'badge badge-' + (player.isActive ? 'active' : 'inactive')">
+                  {{ player.isActive ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

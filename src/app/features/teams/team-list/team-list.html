@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="header">
+    <h1>⚽ Teams</h1>
+    <a routerLink="/teams/new" class="btn btn-primary">
+      ➕ New Team
+    </a>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner></app-loading-spinner>
+  }
+
+  @if (error) {
+    <div class="error-message">
+      <p>{{ error }}</p>
+      <button (click)="loadTeams()" class="btn btn-secondary">Try Again</button>
+    </div>
+  }
+
+  @if (!loading && teams.length === 0 && !error) {
+    <div class="no-data">
+      <p>No teams found. Create your first team! 🏆</p>
+      <a routerLink="/teams/new" class="btn btn-primary">Create Team</a>
+    </div>
+  }
+
+  @if (!loading && teams.length > 0) {
+    <div class="teams-grid">
+      @for (team of teams; track team.id) {
+        <div class="team-card">
+          <div class="team-logo-container">
+            <img 
+              [src]="team.logo || 'assets/default-team.png'" 
+              [alt]="team.name" 
+              class="team-logo"
+              (error)="$event.target.src='assets/default-team.png'">
+          </div>
+
+          <div class="team-info">
+            <h3>{{ team.name }}</h3>
+            <p class="short-name">{{ team.shortName }}</p>
+            <p class="sport-type">🏅 {{ team.sportType }}</p>
+            <p class="location">📍 {{ team.city }}, {{ team.country }}</p>
+
+            @if (team.stadium) {
+              <p class="stadium">🏟️ {{ team.stadium }}</p>
+            }
+
+            <p class="founded">📅 Founded: {{ team.foundedDate | date:'yyyy' }}</p>
+
+            <span class="badge" [class.active]="team.isActive">
+              {{ team.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+
+          <div class="team-actions">
+  <a [routerLink]="['/teams/edit', team.id]" class="btn btn-sm btn-primary">
+    ✏️ Edit
+  </a>
+  <button (click)="deleteTeam(team.id, team.name)" class="btn btn-sm btn-danger">
+    🗑️ Delete
+  </button>
+</div>
+        </div>
+      }
+    </div>
+  }
+</div>

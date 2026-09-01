@@ -1,0 +1,185 @@
+<div class="player-form-container">
+  <div class="form-header">
+    <h2>Nuevo Jugador</h2>
+  </div>
+
+  @if (error) {
+    <div class="error-alert">
+      <span class="error-icon">⚠️</span>
+      <span>{{ error }}</span>
+    </div>
+  }
+
+  @if (loadingTeams) {
+    <div class="loading-message">Cargando equipos...</div>
+  } @else {
+    <form [formGroup]="playerForm" (ngSubmit)="onSubmit()" class="player-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">Nombre *</label>
+          <input 
+            type="text" 
+            id="firstName" 
+            formControlName="firstName"
+            [class.invalid]="isFieldInvalid('firstName')"
+            placeholder="Lionel"
+          >
+          @if (isFieldInvalid('firstName')) {
+            <span class="error-text">{{ getFieldError('firstName') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Apellido *</label>
+          <input 
+            type="text" 
+            id="lastName" 
+            formControlName="lastName"
+            [class.invalid]="isFieldInvalid('lastName')"
+            placeholder="Messi"
+          >
+          @if (isFieldInvalid('lastName')) {
+            <span class="error-text">{{ getFieldError('lastName') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dateOfBirth">Fecha de Nacimiento *</label>
+          <input 
+            type="date" 
+            id="dateOfBirth" 
+            formControlName="dateOfBirth"
+            [class.invalid]="isFieldInvalid('dateOfBirth')"
+          >
+          @if (isFieldInvalid('dateOfBirth')) {
+            <span class="error-text">{{ getFieldError('dateOfBirth') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="nationality">Nacionalidad *</label>
+          <input 
+            type="text" 
+            id="nationality" 
+            formControlName="nationality"
+            [class.invalid]="isFieldInvalid('nationality')"
+            placeholder="Argentina"
+          >
+          @if (isFieldInvalid('nationality')) {
+            <span class="error-text">{{ getFieldError('nationality') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="height">Altura (cm) *</label>
+          <input 
+            type="number" 
+            id="height" 
+            formControlName="height"
+            [class.invalid]="isFieldInvalid('height')"
+            placeholder="170"
+            min="50"
+            max="250"
+          >
+          @if (isFieldInvalid('height')) {
+            <span class="error-text">{{ getFieldError('height') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="weight">Peso (kg) *</label>
+          <input 
+            type="number" 
+            id="weight" 
+            formControlName="weight"
+            [class.invalid]="isFieldInvalid('weight')"
+            placeholder="72"
+            min="30"
+            max="200"
+          >
+          @if (isFieldInvalid('weight')) {
+            <span class="error-text">{{ getFieldError('weight') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="position">Posición *</label>
+          <select 
+            id="position" 
+            formControlName="position"
+            [class.invalid]="isFieldInvalid('position')"
+          >
+            @for (pos of positions; track pos.value) {
+              <option [value]="pos.value">{{ pos.label }}</option>
+            }
+          </select>
+          @if (isFieldInvalid('position')) {
+            <span class="error-text">{{ getFieldError('position') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="jerseyNumber">Número de Camiseta *</label>
+          <input 
+            type="number" 
+            id="jerseyNumber" 
+            formControlName="jerseyNumber"
+            [class.invalid]="isFieldInvalid('jerseyNumber')"
+            placeholder="10"
+            min="1"
+            max="99"
+          >
+          @if (isFieldInvalid('jerseyNumber')) {
+            <span class="error-text">{{ getFieldError('jerseyNumber') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="teamId">Equipo *</label>
+          <select 
+            id="teamId" 
+            formControlName="teamId"
+            [class.invalid]="isFieldInvalid('teamId')"
+          >
+            <option value="">Seleccionar equipo</option>
+            @for (team of teams; track team.id) {
+              <option [value]="team.id">{{ team.name }}</option>
+            }
+          </select>
+          @if (isFieldInvalid('teamId')) {
+            <span class="error-text">{{ getFieldError('teamId') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="photo">URL de Foto (opcional)</label>
+          <input 
+            type="url" 
+            id="photo" 
+            formControlName="photo"
+            placeholder="https://example.com/photo.jpg"
+          >
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="loading">
+          Cancelar
+        </button>
+        <button type="submit" class="btn-submit" [disabled]="loading || playerForm.invalid">
+          {{ loading ? 'Guardando...' : 'Crear Jugador' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

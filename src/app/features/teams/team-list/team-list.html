@@ -26,14 +26,15 @@
 
   @if (!loading && teams.length > 0) {
     <div class="teams-grid">
-      @for (team of teams; track team.id) {
+      @for (team of getFilteredTeams(); track team.id) {
         <div class="team-card">
           <div class="team-logo-container">
             <img 
-              [src]="team.logo || 'assets/default-team.png'" 
+              [src]="team.logo ? getImageUrl(team.logo) : '/assets/default-team.png'" 
               [alt]="team.name" 
               class="team-logo"
-              (error)="$event.target.src='assets/default-team.png'">
+              crossorigin="anonymous"
+              (error)="onImageError($event)">
           </div>
 
           <div class="team-info">

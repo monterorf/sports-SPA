@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, map } from 'rxjs/operators';
 import { Team, CreateTeamRequest } from '../models/team';
 
 /**
@@ -107,6 +107,25 @@ export class TeamService {
         catchError(this.handleError)
       );
   }
+
+uploadFile(file: File, folder: string = 'team-logos'): Observable<{ success: boolean; fileUrl: string }> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  return this.http.post<{ success: boolean; fileUrl: string }>(
+    `http://localhost:5200/api/files/upload?folder=${folder}`,
+    formData
+  ).pipe(
+    map(response => ({
+      ...response,
+      fileUrl: `http://localhost:5200${response.fileUrl}` // ✅ Completa la URL
+    })),
+    catchError((error) => {
+      console.error('Error uploading file:', error);
+      return throwError(() => new Error('Error uploading file'));
+    })
+  );
+}
 
   /**
    * Manejo centralizado de errores HTTP

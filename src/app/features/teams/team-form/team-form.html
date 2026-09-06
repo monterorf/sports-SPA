@@ -15,135 +15,98 @@
   }
 
   <form [formGroup]="teamForm" (ngSubmit)="onSubmit()" class="team-form">
-    <div class="form-row">
-      <div class="form-group">
-        <label for="name">Nombre Completo *</label>
-        <input 
-          type="text" 
-          id="name" 
-          formControlName="name"
-          [class.invalid]="isFieldInvalid('name')"
-          placeholder="Real Madrid Club de Fútbol"
-        >
-        @if (isFieldInvalid('name')) {
-          <span class="error-text">{{ getFieldError('name') }}</span>
-        }
-      </div>
+  
+  <!-- Nombre -->
+  <div class="form-group">
+    <label for="name">Nombre del Equipo</label>
+    <input type="text" id="name" formControlName="name" required />
+  </div>
 
-      <div class="form-group">
-        <label for="shortName">Nombre Corto *</label>
-        <input 
-          type="text" 
-          id="shortName" 
-          formControlName="shortName"
-          [class.invalid]="isFieldInvalid('shortName')"
-          placeholder="RMA"
-          maxlength="5"
-        >
-        @if (isFieldInvalid('shortName')) {
-          <span class="error-text">{{ getFieldError('shortName') }}</span>
-        }
-      </div>
-    </div>
+    <!-- Nombre corto -->
+  <div class="form-group">
+    <label for="shortname">Nombre corto del Equipo</label>
+    <input type="text" id="shortName" formControlName="shortName" required />
+  </div>
 
-    <div class="form-row">
-      <div class="form-group">
-        <label for="city">Ciudad *</label>
-        <input 
-          type="text" 
-          id="city" 
-          formControlName="city"
-          [class.invalid]="isFieldInvalid('city')"
-          placeholder="Madrid"
-        >
-        @if (isFieldInvalid('city')) {
-          <span class="error-text">{{ getFieldError('city') }}</span>
-        }
-      </div>
+      <!-- Ciudad -->
+  <div class="form-group">
+    <label for="city">Ciudad del Equipo</label>
+    <input type="text" id="city" formControlName="city" required />
+  </div>
 
-      <div class="form-group">
-        <label for="country">País *</label>
-        <input 
-          type="text" 
-          id="country" 
-          formControlName="country"
-          [class.invalid]="isFieldInvalid('country')"
-          placeholder="España"
-        >
-        @if (isFieldInvalid('country')) {
-          <span class="error-text">{{ getFieldError('country') }}</span>
-        }
-      </div>
-    </div>
+        <!-- Pais -->
+  <div class="form-group">
+    <label for="country">Pais del Equipo</label>
+    <input type="text" id="country" formControlName="country" required />
+  </div>
 
-    <div class="form-row">
-      <div class="form-group">
-        <label for="stadium">Estadio *</label>
-        <input 
-          type="text" 
-          id="stadium" 
-          formControlName="stadium"
-          [class.invalid]="isFieldInvalid('stadium')"
-          placeholder="Santiago Bernabéu"
-        >
-        @if (isFieldInvalid('stadium')) {
-          <span class="error-text">{{ getFieldError('stadium') }}</span>
-        }
-      </div>
+          <!-- Estadio -->
+  <div class="form-group">
+    <label for="stadium">Estadio del Equipo</label>
+    <input type="text" id="stadium" formControlName="stadium" required />
+  </div>
 
-      <div class="form-group">
-        <label for="foundedDate">Fecha de Fundación *</label>
-        <input 
-          type="date" 
-          id="foundedDate" 
-          formControlName="foundedDate"
-          [class.invalid]="isFieldInvalid('foundedDate')"
-        >
-        @if (isFieldInvalid('foundedDate')) {
-          <span class="error-text">{{ getFieldError('foundedDate') }}</span>
-        }
+  <!-- Logo (NUEVO) -->
+  <div class="form-group">
+    <label for="logo">Logo del Equipo</label>
+    
+    <!-- Preview -->
+    @if (logoPreview) {
+      <div class="logo-preview">
+        <img [src]="logoPreview" alt="Logo preview" />
+        <button type="button" (click)="selectedLogoFile = null; logoPreview = null">
+          ✕ Cambiar
+        </button>
       </div>
-    </div>
+    }
+    
+    <!-- Input File -->
+    @if (!logoPreview) {
+      <input 
+        type="file" 
+        id="logo" 
+        accept="image/*" 
+        (change)="onLogoSelected($event)"
+        [disabled]="uploadingLogo"
+      />
+      <small>JPG, PNG, GIF, WebP (máx. 5MB)</small>
+    }
 
-    <div class="form-row">
-      <div class="form-group">
-        <label for="sportType">Deporte *</label>
-        <select 
-          id="sportType" 
-          formControlName="sportType"
-          [class.invalid]="isFieldInvalid('sportType')"
-        >
-          @for (sport of sportTypes; track sport.value) {
-            <option [value]="sport.value">{{ sport.label }}</option>
-          }
-        </select>
-        @if (isFieldInvalid('sportType')) {
-          <span class="error-text">{{ getFieldError('sportType') }}</span>
-        }
-      </div>
+    @if (uploadingLogo) {
+      <p>Subiendo logo...</p>
+    }
+  </div>
 
-      <div class="form-group">
-        <label for="logo">Logo URL *</label>
-        <input 
-          type="url" 
-          id="logo" 
-          formControlName="logo"
-          [class.invalid]="isFieldInvalid('logo')"
-          placeholder="https://example.com/logo.png"
-        >
-        @if (isFieldInvalid('logo')) {
-          <span class="error-text">{{ getFieldError('logo') }}</span>
-        }
-      </div>
-    </div>
+  <!-- Sport Type -->
+  <div class="form-group">
+  <label for="sportType">Tipo de Deporte</label>
+  <select id="sportType" formControlName="sportType" required>
+    <option value="">Selecciona un deporte</option>
+    @for (sport of sportTypes; track sport.value) {
+      <option [value]="sport.value">{{ sport.label }}</option>
+    }
+  </select>
+</div>
 
-    <div class="form-actions">
-      <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="loading">
-        Cancelar
-      </button>
-      <button type="submit" class="btn-submit" [disabled]="loading || teamForm.invalid">
-        {{ loading ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear Equipo') }}
-      </button>
-    </div>
-  </form>
+  <!-- Resto de campos existentes -->
+  <div class="form-group">
+    <label for="foundedDate">Fecha de Fundación</label>
+    <input type="date" id="foundedDate" formControlName="foundedDate" required />
+  </div>
+
+  <div class="form-group">
+    <label for="isActive">
+      <input type="checkbox" id="isActive" formControlName="isActive" />
+      Equipo Activo
+    </label>
+  </div>
+
+  <!-- Botones -->
+  <div class="form-actions">
+    <button type="submit" [disabled]="uploadingLogo">
+      {{ isEditMode ? '✏️ Actualizar' : '➕ Crear' }}
+    </button>
+    <a [routerLink]="['/teams']" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
 </div>

@@ -30,6 +30,8 @@ export class TeamListComponent implements OnInit {
   /** Mensaje de error si ocurre algún problema */
   error: string | null = null;
 
+  showOnlyActive = true;
+
   constructor(private teamService: TeamService) { }
 
   ngOnInit(): void {
@@ -72,6 +74,30 @@ deleteTeam(id: string, teamName: string): void {
       }
     });
   }
+}
+
+/**
+   * Retorna equipos filtrados según el estado activo
+   */
+  getFilteredTeams(): Team[] {
+    return this.showOnlyActive 
+      ? this.teams.filter(t => t.isActive)
+      : this.teams;
+  }
+
+  /**
+ * Maneja errores de carga de imágenes con fallback
+ */
+onImageError(event: any): void {
+   console.log('Error loading image from:', event.target.src);
+  event.target.src = '/assets/default-team.png';
+  console.log('Fallback to:', event.target.src);
+}
+
+// En team-list.ts, agrega este método
+getImageUrl(logoUrl: string): string {
+  if (!logoUrl) return 'assets/default-team.png';
+  return logoUrl;
 }
 
 }

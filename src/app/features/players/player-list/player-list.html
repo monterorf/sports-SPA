@@ -34,6 +34,7 @@
             <th>Equipo</th>
             <th>Nacionalidad</th>
             <th>Estado</th>
+            <th>Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -61,6 +62,14 @@
                   {{ player.isActive ? 'Activo' : 'Inactivo' }}
                 </span>
               </td>
+              <td class="actions">
+  <a [routerLink]="['/players', player.id]" class="btn-action btn-edit">
+    ✏️ Editar
+  </a>
+  <button (click)="deletePlayer(player.id, player.fullName)" class="btn-action btn-delete">
+    🗑️ Eliminar
+  </button>
+</td>
             </tr>
           }
         </tbody>

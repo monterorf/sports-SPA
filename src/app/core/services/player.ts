@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, map } from 'rxjs/operators';
 import { Player, CreatePlayerRequest } from '../models/player';
 
 /**
@@ -43,6 +43,37 @@ export class PlayerService {
   }
 
   /**
+ * Obtiene un jugador por su ID
+ */
+getPlayerById(id: string): Observable<Player> {
+  return this.http.get<Player>(`${this.apiUrl}/${id}`)
+    .pipe(
+      catchError(this.handleError)
+    );
+}
+
+/**
+ * Actualiza un jugador existente
+ */
+updatePlayer(id: string, player: CreatePlayerRequest): Observable<void> {
+  return this.http.put<void>(`${this.apiUrl}/${id}`, player)
+    .pipe(
+      catchError(this.handleError)
+    );
+}
+
+/**
+ * Elimina un jugador (borrado lógico)
+ */
+deletePlayer(id: string): Observable<void> {
+  return this.http.delete<void>(`${this.apiUrl}/${id}`)
+    .pipe(
+      catchError(this.handleError)
+    );
+}
+
+
+  /**
    * Manejo centralizado de errores HTTP
    */
   private handleError(error: HttpErrorResponse): Observable<never> {
@@ -57,4 +88,23 @@ export class PlayerService {
 	console.error('PlayerService Error:', errorMessage);
 	return throwError(() => new Error(errorMessage));
   }
+
+  uploadFile(file: File, folder: string = 'player-photos'): Observable<{ success: boolean; fileUrl: string }> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  return this.http.post<{ success: boolean; fileUrl: string }>(
+    `http://localhost:5200/api/files/upload?folder=${folder}`,
+    formData
+  ).pipe(
+    map(response => ({
+      ...response,
+      fileUrl: `http://localhost:5200${response.fileUrl}`
+    })),
+    catchError((error) => {
+      console.error('Error uploading file:', error);
+      return throwError(() => new Error('Error uploading file'));
+    })
+  );
+}
 }

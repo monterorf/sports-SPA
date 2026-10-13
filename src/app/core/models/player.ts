@@ -134,18 +134,18 @@ export function createEmptyPlayerForm(): PlayerFormModel {
 /**
  * Helper para convertir PlayerFormModel a CreatePlayerRequest
  */
-export function playerFormToRequest(form: PlayerFormModel): CreatePlayerRequest {
+export function playerFormToRequest(form: PlayerFormModel): any {
   return {
-	firstName: form.firstName.trim(),
-	lastName: form.lastName.trim(),
-	dateOfBirth: form.dateOfBirth,
-	nationality: form.nationality.trim(),
-	height: Number(form.height),
-	weight: Number(form.weight),
-	position: form.position,
-	jerseyNumber: Number(form.jerseyNumber),
-	teamId: form.teamId,
-	photo: form.photo.trim() || undefined
+    firstName: form.firstName.trim(),
+    lastName: form.lastName.trim(),
+    dateOfBirth: form.dateOfBirth,
+    nationality: form.nationality.trim(),
+    height: Number(form.height),
+    weight: Number(form.weight),
+    position: Number(form.position), 
+    jerseyNumber: Number(form.jerseyNumber),
+    teamId: form.teamId,
+    photo: form.photo?.trim() || undefined
   };
 }
 

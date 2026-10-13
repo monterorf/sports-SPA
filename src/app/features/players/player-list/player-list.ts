@@ -48,4 +48,19 @@ export class PlayerListComponent implements OnInit {
     }
     return age;
   }
+
+  deletePlayer(id: string, playerName: string): void {
+  if (confirm(`¿Estás seguro de que deseas eliminar a "${playerName}"?`)) {
+    this.playerService.deletePlayer(id).subscribe({
+      next: () => {
+        this.players = this.players.filter(p => p.id !== id);
+        this.error = '';
+      },
+      error: (err) => {
+        this.error = 'Error al eliminar el jugador';
+        console.error('Error deleting player:', err);
+      }
+    });
+  }
+}
 }

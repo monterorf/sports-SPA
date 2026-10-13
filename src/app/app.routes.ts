@@ -18,6 +18,7 @@ export const routes: Routes = [
   // Players routes
   { path: 'players', component: PlayerListComponent },
   { path: 'players/new', component: PlayerFormComponent },
+  { path: 'players/:id', component: PlayerFormComponent },  // ← Agregar aquí
 
   // Matches routes
   { path: 'matches', component: MatchListComponent },

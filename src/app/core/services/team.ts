@@ -13,7 +13,7 @@ import { Team, CreateTeamRequest } from '../models/team';
 })
 export class TeamService {
   /** URL base del API de equipos */
-  private readonly apiUrl = 'http://localhost:5200/api/teams';
+  private readonly apiUrl = '/api/teams';
 
   constructor(private http: HttpClient) { }
 

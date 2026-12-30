@@ -13,7 +13,7 @@ import { Match } from '../models/match';
 })
 export class MatchService {
   /** URL base del API de partidos */
-  private readonly apiUrl = 'http://localhost:5200/api/matches';
+  private readonly apiUrl = '/api/matches';
 
   constructor(private http: HttpClient) { }
 

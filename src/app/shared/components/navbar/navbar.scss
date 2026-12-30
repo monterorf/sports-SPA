@@ -14,6 +14,7 @@
   justify-content: space-between;
   align-items: center;
   height: 64px;
+  gap: 2rem;
 }
 
 .navbar-brand {
@@ -22,6 +23,7 @@
   color: white;
   text-decoration: none;
   transition: opacity 0.2s;
+  flex-shrink: 0;
 
   &:hover {
     opacity: 0.9;
@@ -34,6 +36,7 @@
   margin: 0;
   padding: 0;
   gap: 2rem;
+  flex: 1;
 
   li {
     margin: 0;
@@ -55,6 +58,65 @@
     &.active {
       background: rgba(255, 255, 255, 0.2);
       color: white;
+    }
+  }
+}
+
+.navbar-auth {
+  flex-shrink: 0;
+
+  .auth-authenticated {
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  .auth-not-authenticated {
+    display: flex;
+    gap: 1rem;
+
+    .btn-login,
+    .btn-register {
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-login {
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .btn-register {
+      background: rgba(255, 255, 255, 0.9);
+      color: #1976d2;
+      font-weight: 600;
+
+      &:hover {
+        background: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
     }
   }
 }

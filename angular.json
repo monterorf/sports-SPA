@@ -64,7 +64,8 @@
               "buildTarget": "sports-web:build:production"
             },
             "development": {
-              "buildTarget": "sports-web:build:development"
+              "buildTarget": "sports-web:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

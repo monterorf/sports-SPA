@@ -13,7 +13,7 @@ import { Player, CreatePlayerRequest } from '../models/player';
 })
 export class PlayerService {
   /** URL base del API de jugadores */
-  private readonly apiUrl = 'http://localhost:5200/api/players';
+  private readonly apiUrl = '/api/players';
 
   constructor(private http: HttpClient) { }
 

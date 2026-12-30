@@ -1,0 +1,130 @@
+<div class="register-container">
+  <div class="register-card">
+    <h1>Crear Cuenta</h1>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- First Name Field -->
+      <div class="form-group">
+        <label for="firstName">Nombre:</label>
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          class="form-control"
+          [class.is-invalid]="firstName?.invalid && firstName?.touched"
+          placeholder="Tu nombre"
+        />
+        <div *ngIf="firstName?.invalid && firstName?.touched" class="error-text">
+          <small *ngIf="firstName?.errors?.['required']">El nombre es requerido</small>
+          <small *ngIf="firstName?.errors?.['minlength']">El nombre debe tener mínimo 2 caracteres</small>
+        </div>
+      </div>
+
+      <!-- Last Name Field -->
+      <div class="form-group">
+        <label for="lastName">Apellido:</label>
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          class="form-control"
+          [class.is-invalid]="lastName?.invalid && lastName?.touched"
+          placeholder="Tu apellido"
+        />
+        <div *ngIf="lastName?.invalid && lastName?.touched" class="error-text">
+          <small *ngIf="lastName?.errors?.['required']">El apellido es requerido</small>
+          <small *ngIf="lastName?.errors?.['minlength']">El apellido debe tener mínimo 2 caracteres</small>
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="form-control"
+          [class.is-invalid]="email?.invalid && email?.touched"
+          placeholder="tu@email.com"
+        />
+        <div *ngIf="email?.invalid && email?.touched" class="error-text">
+          <small *ngIf="email?.errors?.['required']">El email es requerido</small>
+          <small *ngIf="email?.errors?.['email']">Ingresa un email válido</small>
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Contraseña:</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          class="form-control"
+          [class.is-invalid]="password?.invalid && password?.touched"
+          placeholder="••••••••"
+        />
+        <div class="password-rules">
+          <small><strong>✓ Requisitos de contraseña:</strong></small>
+          <small [class.valid]="hasMinLength()" [class.invalid]="password?.value && !hasMinLength()">
+            • Mínimo 6 caracteres
+          </small>
+          <small [class.valid]="hasUpperCase()" [class.invalid]="password?.value && !hasUpperCase()">
+            • Al menos una mayúscula (A-Z)
+          </small>
+          <small [class.valid]="hasSpecialChar()" [class.invalid]="password?.value && !hasSpecialChar()">
+            • Al menos un carácter especial (!@#$%^&*...)
+          </small>
+        </div>
+        <div *ngIf="password?.invalid && password?.touched" class="error-text">
+          <small *ngIf="password?.errors?.['required']">La contraseña es requerida</small>
+          <small *ngIf="password?.errors?.['minlength']">Mínimo 6 caracteres</small>
+          <small *ngIf="password?.errors?.['noUpperCase']">Debe contener al menos una mayúscula</small>
+          <small *ngIf="password?.errors?.['noSpecialChar']">Debe contener al menos un carácter especial</small>
+        </div>
+      </div>
+
+      <!-- Confirm Password Field -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar Contraseña:</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          class="form-control"
+          [class.is-invalid]="(confirmPassword?.invalid && confirmPassword?.touched) || passwordMismatch"
+          placeholder="••••••••"
+        />
+        <div *ngIf="confirmPassword?.invalid && confirmPassword?.touched" class="error-text">
+          <small *ngIf="confirmPassword?.errors?.['required']">Confirma tu contraseña</small>
+        </div>
+        <div *ngIf="passwordMismatch" class="error-text">
+          <small>Las contraseñas no coinciden</small>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="isLoading || registerForm.invalid"
+      >
+        {{ isLoading ? 'Registrando...' : 'Crear Cuenta' }}
+      </button>
+    </form>
+
+    <!-- Login Link -->
+    <p class="login-link">
+      ¿Ya tienes cuenta? <a routerLink="/auth/login">Inicia sesión aquí</a>
+    </p>
+  </div>
+</div>

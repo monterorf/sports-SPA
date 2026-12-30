@@ -10,16 +10,36 @@
           Teams
         </a>
       </li>
-      <li>
+      <li *ngIf="isAuthenticated$ | async">
         <a routerLink="/players" routerLinkActive="active">
           Players
         </a>
       </li>
-      <li>
+      <li *ngIf="isAuthenticated$ | async">
         <a routerLink="/matches" routerLinkActive="active">
           Matches
         </a>
       </li>
     </ul>
+
+    <!-- Auth Section -->
+    <div class="navbar-auth">
+      <div *ngIf="isAuthenticated$ | async; else notAuthenticated" class="auth-authenticated">
+        <button class="btn-logout" (click)="logout()">
+          Logout
+        </button>
+      </div>
+
+      <ng-template #notAuthenticated>
+        <div class="auth-not-authenticated">
+          <a routerLink="/auth/login" class="btn-login">
+            Login
+          </a>
+          <a routerLink="/auth/register" class="btn-register">
+            Register
+          </a>
+        </div>
+      </ng-template>
+    </div>
   </div>
 </nav>

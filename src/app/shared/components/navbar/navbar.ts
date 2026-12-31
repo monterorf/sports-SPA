@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/auth/services/auth.service';
+import { UserRole } from '../../../core/auth/models/user-role';
 import { Observable } from 'rxjs';
 
 /**
@@ -22,10 +23,28 @@ export class NavbarComponent implements OnInit {
   /** Observable del estado de autenticación */
   isAuthenticated$!: Observable<boolean>;
 
+  /** Rol de usuario para verificar permisos */
+  UserRole = UserRole;
+
   constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
     this.isAuthenticated$ = this.authService.isAuthenticated$;
+  }
+
+  /**
+   * Obtiene el usuario actual
+   */
+  getCurrentUser() {
+    return this.authService.getCurrentUser();
+  }
+
+  /**
+   * Verifica si el usuario actual es Admin
+   */
+  isAdmin(): boolean {
+    const user = this.authService.getCurrentUser();
+    return user?.roles?.includes(UserRole.Admin) ?? false;
   }
 
   /**

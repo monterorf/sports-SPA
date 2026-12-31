@@ -2,6 +2,7 @@ import { Routes, CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
 import { Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from './core/auth/services/auth.service';
+import { adminGuard } from './core/auth/guards/admin.guard';
 
 // Teams
 import { TeamListComponent } from './features/teams/team-list/team-list';
@@ -18,6 +19,10 @@ import { MatchListComponent } from './features/matches/match-list/match-list';
 // Auth
 import { LoginComponent } from './features/auth/login/login';
 import { RegisterComponent } from './features/auth/register/register';
+
+// Admin - User Management
+import { UserListComponent } from './features/admin/user-list/user-list';
+import { UserCreateComponent } from './features/admin/user-create/user-create';
 
 /**
  * Guard para rutas protegidas que requieren autenticación
@@ -64,6 +69,23 @@ export const routes: Routes = [
 
   // Matches routes (protegidas)
   { path: 'matches', component: MatchListComponent, canActivate: [authGuard] },
+
+  // Admin routes (protegidas con adminGuard - solo Admin)
+  {
+    path: 'admin',
+    children: [
+      {
+        path: 'users',
+        component: UserListComponent,
+        canActivate: [adminGuard]
+      },
+      {
+        path: 'users/create',
+        component: UserCreateComponent,
+        canActivate: [adminGuard]
+      }
+    ]
+  },
 
   // Wildcard route
   { path: '**', redirectTo: '/teams' }

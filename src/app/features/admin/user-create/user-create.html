@@ -1,0 +1,179 @@
+<div class="user-create-container">
+  <div class="create-card">
+    <div class="header">
+      <h1>Crear Nuevo Usuario</h1>
+      <button class="btn-back" (click)="goBack()">← Volver</button>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Create Form -->
+    <form [formGroup]="createForm" (ngSubmit)="onSubmit()" class="create-form">
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="form-control"
+          [class.is-invalid]="email?.invalid && email?.touched"
+          placeholder="usuario@ejemplo.com"
+        />
+        <div *ngIf="email?.invalid && email?.touched" class="error-text">
+          <small *ngIf="email?.errors?.['required']">El email es requerido</small>
+          <small *ngIf="email?.errors?.['email']">Ingresa un email válido</small>
+        </div>
+      </div>
+
+      <!-- First Name Field -->
+      <div class="form-group">
+        <label for="firstName">Nombre:</label>
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          class="form-control"
+          [class.is-invalid]="firstName?.invalid && firstName?.touched"
+          placeholder="Nombre"
+        />
+        <div *ngIf="firstName?.invalid && firstName?.touched" class="error-text">
+          <small *ngIf="firstName?.errors?.['required']">El nombre es requerido</small>
+          <small *ngIf="firstName?.errors?.['minlength']">Mínimo 2 caracteres</small>
+        </div>
+      </div>
+
+      <!-- Last Name Field -->
+      <div class="form-group">
+        <label for="lastName">Apellido:</label>
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          class="form-control"
+          [class.is-invalid]="lastName?.invalid && lastName?.touched"
+          placeholder="Apellido"
+        />
+        <div *ngIf="lastName?.invalid && lastName?.touched" class="error-text">
+          <small *ngIf="lastName?.errors?.['required']">El apellido es requerido</small>
+          <small *ngIf="lastName?.errors?.['minlength']">Mínimo 2 caracteres</small>
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Contraseña:</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          class="form-control"
+          [class.is-invalid]="password?.invalid && password?.touched"
+          placeholder="••••••••"
+        />
+        <div class="password-rules">
+          <small><strong>✓ Requisitos de contraseña:</strong></small>
+          <small [class.valid]="hasMinLength()" [class.invalid]="password?.value && !hasMinLength()">
+            • Mínimo 8 caracteres
+          </small>
+          <small [class.valid]="hasUpperCase()" [class.invalid]="password?.value && !hasUpperCase()">
+            • Al menos una mayúscula (A-Z)
+          </small>
+          <small [class.valid]="hasLowerCase()" [class.invalid]="password?.value && !hasLowerCase()">
+            • Al menos una minúscula (a-z)
+          </small>
+          <small [class.valid]="hasNumber()" [class.invalid]="password?.value && !hasNumber()">
+            • Al menos un número (0-9)
+          </small>
+        </div>
+        <div *ngIf="password?.invalid && password?.touched" class="error-text">
+          <small *ngIf="password?.errors?.['required']">La contraseña es requerida</small>
+          <small *ngIf="password?.errors?.['minlength']">Mínimo 8 caracteres</small>
+          <small *ngIf="password?.errors?.['noUpperCase']">Debe contener una mayúscula</small>
+          <small *ngIf="password?.errors?.['noLowerCase']">Debe contener una minúscula</small>
+          <small *ngIf="password?.errors?.['noNumber']">Debe contener un número</small>
+        </div>
+      </div>
+
+      <!-- Confirm Password Field -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar Contraseña:</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          class="form-control"
+          [class.is-invalid]="(confirmPassword?.invalid && confirmPassword?.touched) || passwordMismatch"
+          placeholder="••••••••"
+        />
+        <div *ngIf="confirmPassword?.invalid && confirmPassword?.touched" class="error-text">
+          <small *ngIf="confirmPassword?.errors?.['required']">Confirma tu contraseña</small>
+        </div>
+        <div *ngIf="passwordMismatch" class="error-text">
+          <small>Las contraseñas no coinciden</small>
+        </div>
+      </div>
+
+      <!-- Role Field -->
+      <div class="form-group">
+        <label for="role">Rol:</label>
+        <select
+          id="role"
+          formControlName="role"
+          class="form-control"
+          [class.is-invalid]="role?.invalid && role?.touched"
+        >
+          <option *ngFor="let r of availableRoles" [value]="r">
+            {{ roleLabels[r] }}
+          </option>
+        </select>
+        <div *ngIf="role?.invalid && role?.touched" class="error-text">
+          <small *ngIf="role?.errors?.['required']">El rol es requerido</small>
+        </div>
+      </div>
+
+      <!-- Team ID Field (optional) -->
+      <div class="form-group">
+        <label for="teamId">ID del Equipo (opcional):</label>
+        <input
+          id="teamId"
+          type="text"
+          formControlName="teamId"
+          class="form-control"
+          placeholder="UUID del equipo"
+        />
+        <small class="form-hint">Requerido para roles Player y TeamManager</small>
+      </div>
+
+      <!-- League ID Field (optional) -->
+      <div class="form-group">
+        <label for="leagueId">ID de la Liga (opcional):</label>
+        <input
+          id="leagueId"
+          type="text"
+          formControlName="leagueId"
+          class="form-control"
+          placeholder="UUID de la liga"
+        />
+        <small class="form-hint">Requerido para rol LeagueManager</small>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="isLoading || createForm.invalid"
+      >
+        {{ isLoading ? 'Creando usuario...' : 'Crear Usuario' }}
+      </button>
+    </form>
+  </div>
+</div>

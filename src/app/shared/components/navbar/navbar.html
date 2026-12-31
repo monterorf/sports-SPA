@@ -20,6 +20,11 @@
           Matches
         </a>
       </li>
+      <li *ngIf="isAdmin()">
+        <a routerLink="/admin/users" routerLinkActive="active" class="admin-link">
+          👤 Admin
+        </a>
+      </li>
     </ul>
 
     <!-- Auth Section -->

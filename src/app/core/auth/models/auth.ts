@@ -1,8 +1,17 @@
+import { UserRole } from './user-role';
+
 export interface User {
   id: string;
   email: string;
-  name?: string;
+  firstName?: string;
+  lastName?: string;
+  fullName?: string;
+  roles?: UserRole[];
+  teamId?: string;
+  leagueId?: string;
+  isActive?: boolean;
   createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface AuthResponse {
@@ -19,7 +28,8 @@ export interface RegisterRequest {
   email: string;
   password: string;
   confirmPassword: string;
-  name?: string;
+  firstName: string;
+  lastName: string;
 }
 
 export interface AuthState {
@@ -28,4 +38,36 @@ export interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
+}
+
+/**
+ * DTOs para User Management API
+ */
+
+export interface UserDto extends User {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  roles: UserRole[];
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface CreateUserRequest {
+  email: string;
+  firstName: string;
+  lastName: string;
+  password: string;
+  role: UserRole;
+  teamId?: string;
+  leagueId?: string;
+}
+
+export interface UpdateUserRequest {
+  firstName: string;
+  lastName: string;
+  newRole?: UserRole;
 }
